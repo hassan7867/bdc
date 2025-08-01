@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Organizational Chart</title>
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
+    rel="stylesheet"
+  />
+  <style>
+    body {
+      background-color: #0d6a67;
+      color: white;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .container {
+      max-width: 850px;
+      background: #0d6a67;
+      padding: 30px 20px;
+      position: relative;
+    }
+
+    .org-chart {
+      display: flex;
+      align-items: center;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .node {
+      background-color: #6bc4c1;
+      border-radius: 12px;
+      width: 180px;
+      padding: 10px;
+      text-align: center;
+      color: white;
+      font-weight: 600;
+      margin: 20px auto;
+      border: 3px solid #ffffff;
+      cursor: pointer;
+      position: relative;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      transition: transform 0.2s;
+    }
+
+    .node:hover {
+      transform: scale(1.03);
+    }
+
+    .node i {
+      font-size: 30px;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .node[contenteditable="true"]:focus {
+      outline: 2px dashed #fff;
+    }
+
+    .line-down {
+      width: 2px;
+      height: 30px;
+      background: white;
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .row-wrapper {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+      position: relative;
+      margin-top: 20px;
+    }
+
+    .horizontal-line {
+      height: 2px;
+      background-color: white;
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      margin: 0 auto;
+      z-index: 0;
+    }
+
+    .title {
+      font-size: 1.8rem;
+      font-weight: bold;
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    .logo {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      height: 80px;
+    }
+
+    .node-wrapper {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .right-align {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      margin-left: auto;
+      margin-right: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Logo inserted here -->
+    <img src="new-logo.jpg" alt="BDC Logo" class="logo" />
+
+    <div class="title">Organizational Chart</div>
+
+    <div class="org-chart">
+      <!-- CEO -->
+      <div class="node-wrapper">
+        <div class="node" contenteditable="true">
+          <i class="bi bi-person-circle"></i>
+          SOHAIL SHAMSI<br /><small>Chief Executive Officer</small>
+        </div>
+        <div class="line-down"></div>
+      </div>
+
+      <!-- Internal Staff -->
+      <div class="row-wrapper">
+        <div class="horizontal-line"></div>
+        <div class="node-wrapper">
+          <div class="node" contenteditable="true">
+            <i class="bi bi-person-circle"></i>
+            Recruitment<br />Consultant
+          </div>
+        </div>
+        <div class="node-wrapper">
+          <div class="node" contenteditable="true">
+            <i class="bi bi-person-circle"></i>
+            Marketing Executive<br />& Graphic Designer
+          </div>
+        </div>
+        <div class="node-wrapper">
+          <div class="node" contenteditable="true">
+            <i class="bi bi-person-circle"></i>
+            Agency<br />Coordinator
+          </div>
+        </div>
+        <div class="node-wrapper">
+          <div class="node" contenteditable="true">
+            <i class="bi bi-person-circle"></i>
+            Marketing Executive<br />(Vacant Position)
+          </div>
+        </div>
+      </div>
+
+      <!-- Outsourced (Right Side) -->
+      <div class="right-align mt-4">
+        <div class="node-wrapper">
+          <div class="node" contenteditable="true">
+            <i class="bi bi-person-circle"></i>
+            (OUTSOURCED)<br />HR Software / IT
+          </div>
+        </div>
+        <div class="node-wrapper">
+          <div class="node" contenteditable="true">
+            <i class="bi bi-person-circle"></i>
+            (OUTSOURCED)<br />Payroll & Accounts
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.querySelectorAll('.node').forEach((el) => {
+      el.addEventListener('keypress', function (e) {
+        if (e.key === 'Enter') e.preventDefault();
+      });
+    });
+  </script>
+</body>
+</html>
